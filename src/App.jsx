@@ -5,54 +5,28 @@ import AboutSection from './components/AboutSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
+import ScrollLink from './components/ScrollLink.jsx';
 import { profile } from './data/profile.js';
-import { cancelAnimatedScroll, scrollToYAnimated } from './animatedScroll.js';
-
-const HEADER_OFFSET = 72;
-
-function scrollToHash(hash, instant = false) {
-  if (!hash || hash === '#') return;
-  const id = hash.replace('#', '');
-  const el = document.getElementById(id);
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
-
-  if (instant) {
-    cancelAnimatedScroll();
-    window.scrollTo(0, top);
-    return;
-  }
-
-  scrollToYAnimated(top);
-}
+import { cancelAnimatedScroll } from './animatedScroll.js';
+import { navigateToHash } from './scrollNav.js';
 
 export default function App() {
   useEffect(() => {
-    const onClick = (e) => {
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-      const anchor = target.closest('a[href^="#"]');
-      if (!anchor) return;
-      const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
-      const match = document.querySelector(href);
-      if (!match) return;
-      e.preventDefault();
-      scrollToHash(href, false);
-      history.pushState(null, '', href);
-    };
-
-    document.addEventListener('click', onClick);
-    return () => {
-      document.removeEventListener('click', onClick);
-      cancelAnimatedScroll();
-    };
+    return () => cancelAnimatedScroll();
   }, []);
 
   useEffect(() => {
-    if (window.location.hash) {
-      scrollToHash(window.location.hash, true);
-    }
+    const hash = window.location.hash;
+    if (!hash) return;
+    let alive = true;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (alive) navigateToHash(hash, { instant: true });
+      });
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   return (
@@ -69,12 +43,12 @@ export default function App() {
           </h1>
           <p className="hero__lede">{profile.headline}</p>
           <div className="hero__actions">
-            <a className="btn btn--primary" href="#about">
+            <ScrollLink className="btn btn--primary" href="#about">
               View profile
-            </a>
-            <a className="btn btn--ghost" href="#contact">
+            </ScrollLink>
+            <ScrollLink className="btn btn--ghost" href="#contact">
               Contact
-            </a>
+            </ScrollLink>
           </div>
         </section>
 

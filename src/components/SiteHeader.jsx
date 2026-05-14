@@ -1,3 +1,5 @@
+import ScrollLink from './ScrollLink.jsx';
+
 const navItems = [
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
@@ -8,15 +10,15 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="site-logo" href="#top">
+        <ScrollLink className="site-logo" href="#top">
           <span className="site-logo__mark">DK</span>
           <span className="site-logo__text">Daniel Kim</span>
-        </a>
+        </ScrollLink>
         <nav className="site-nav" aria-label="Primary">
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+                <ScrollLink href={item.href}>{item.label}</ScrollLink>
               </li>
             ))}
           </ul>
