@@ -1,73 +1,20 @@
 <!DOCTYPE html>
-<html>
-
-<title>Yewan (Daniel) Kim</title>
-
-<head>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
-    <canvas id = "Matrix"></canvas>
-    <script src = "./index.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-
-<body>
-    <nav>
-        <ul>
-            <li>
-                <a href="#about-me-fieldset">About Me</a>
-            </li>
-            <li>
-                <a href="#my-projects-fieldset">My Projects</a>
-            </li> 
-        </ul>
-    </nav>
-    
-    <main>
-        <h1>Welcome to my website!</h1>
-        <fieldset id = "about-me-fieldset">
-            <legend> About Me </legend>
-            <div class="about-me">
-                <h2>Info</h2>
-                <div id="text-container"></div>
-                <a class="btn" id="type-button">
-                    View!
-                    <span class="shadow"><span></span></span>
-                </a>
-                <script src="./text.js"></script>
-            </div>
-        
-            <div class="contact-info">
-                <h2>Contact</h2>
-                <div id="contact-container"></div>
-                <a class="btn" id="contact-button">
-                    View!
-                    <span class="shadow"><span></span></span>
-                </a>
-                <script src="./contact.js"></script>
-                <p></p>
-            </div>
-        </fieldset>
-        <p>
-            <br>
-        </p>
-        <fieldset id="my-projects-fieldset">
-            <legend> My projects </legend>
-            <br>
-            <iframe width="640" height="360" src="https://www.youtube.com/embed/SZShsA13kK0?rel=0&enablejsapi=1" title="Hackathon - Digital Health Data" frameborder="0" ></iframe>
-            <br>
-        </fieldset>
-
-        
-
-    </main>
-
-
-</body>
-
-<footer>
-    <script src = "./scroller.js"></script>
-</footer>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>DK</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Yewan (Daniel) Kim — portfolio and resume." />
+    <title>Yewan (Daniel) Kim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
