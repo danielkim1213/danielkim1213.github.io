@@ -1,7 +1,3 @@
-/**
- * Add a new object to this array to show another project card + embed.
- * youtubeId: the id from https://www.youtube.com/watch?v=THIS_PART
- */
 export const projects = [
   {
     id: 'hackathon-digital-health',

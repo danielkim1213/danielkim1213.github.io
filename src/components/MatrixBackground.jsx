@@ -29,9 +29,9 @@ export default function MatrixBackground() {
 
     const draw = () => {
       const fontSize = canvas.width / COLUMNS;
-      context.fillStyle = 'rgba(10, 10, 11, 0.05)';
+      context.fillStyle = 'rgba(255, 255, 255, 0.06)';
       context.fillRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = 'rgba(34, 213, 168, 0.32)';
+      context.fillStyle = 'rgba(13, 148, 136, 0.14)';
       context.font = `${fontSize}px JetBrains Mono, monospace`;
 
       for (let i = 0; i < raindrop.length; i += 1) {

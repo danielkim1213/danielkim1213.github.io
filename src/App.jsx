@@ -6,15 +6,24 @@ import ContactSection from './components/ContactSection.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import { profile } from './data/profile.js';
+import { cancelAnimatedScroll, scrollToYAnimated } from './animatedScroll.js';
 
-function scrollToHash(hash, behavior = 'smooth') {
+const HEADER_OFFSET = 72;
+
+function scrollToHash(hash, instant = false) {
   if (!hash || hash === '#') return;
   const id = hash.replace('#', '');
   const el = document.getElementById(id);
   if (!el) return;
-  const headerOffset = 72;
-  const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-  window.scrollTo({ top, behavior });
+  const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+
+  if (instant) {
+    cancelAnimatedScroll();
+    window.scrollTo(0, top);
+    return;
+  }
+
+  scrollToYAnimated(top);
 }
 
 export default function App() {
@@ -29,17 +38,20 @@ export default function App() {
       const match = document.querySelector(href);
       if (!match) return;
       e.preventDefault();
-      scrollToHash(href);
+      scrollToHash(href, false);
       history.pushState(null, '', href);
     };
 
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('click', onClick);
+      cancelAnimatedScroll();
+    };
   }, []);
 
   useEffect(() => {
     if (window.location.hash) {
-      scrollToHash(window.location.hash, 'auto');
+      scrollToHash(window.location.hash, true);
     }
   }, []);
 

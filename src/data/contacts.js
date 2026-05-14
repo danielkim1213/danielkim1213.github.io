@@ -1,6 +1,3 @@
-/**
- * Contact links — add or remove entries; the UI renders them as chips + list.
- */
 export const contacts = {
   profiles: [
     {
@@ -24,7 +21,6 @@ export const contacts = {
       href: 'mailto:kim506@mcmaster.ca',
     },
   ],
-  /** Omit or leave empty to hide the phone row */
   phone: {
     display: '(519) 500-7943',
     href: 'tel:+15195007943',

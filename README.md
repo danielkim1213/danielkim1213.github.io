@@ -23,7 +23,7 @@ npm run build
 
 | 목적 | 파일 |
 |------|------|
-| 소개 문구, 스킬, 학교 정보 | `src/data/profile.js` |
+| 소개 문구, 헤드라인, 스킬 | `src/data/profile.js` |
 | GitHub, LinkedIn, 이메일, 전화 | `src/data/contacts.js` |
 | 프로젝트(유튜브 등) 추가 | `src/data/projects.js` — 배열에 객체를 하나 더 넣으면 카드가 생깁니다 |
 | 이력서 PDF | `public/resume.pdf` 로 넣고 (`profile.js`의 `resumeFileName`과 이름 맞추기) |

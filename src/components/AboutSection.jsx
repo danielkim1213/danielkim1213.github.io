@@ -6,8 +6,8 @@ export default function AboutSection() {
 
   return (
     <Section id="about" eyebrow="Background" title="About">
-      <div className="about-grid">
-        <div className="about-card about-card--lead">
+      <div className="about-layout">
+        <div className="about-panel about-panel--intro">
           <p className="about-name">
             {profile.displayName}
             <span className="about-nickname"> (“{profile.preferredName}”)</span>
@@ -18,25 +18,14 @@ export default function AboutSection() {
             Download resume (PDF)
           </a>
         </div>
-        <div className="about-card">
-          <h3 className="card-title">Quick facts</h3>
-          <dl className="fact-list">
-            {profile.facts.map((row) => (
-              <div key={row.label} className="fact-list__row">
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="about-card about-card--wide">
+        <aside className="about-panel about-panel--skills" aria-label="Skills">
           <h3 className="card-title">Skills</h3>
-          <ul className="skill-pills" aria-label="Skills">
+          <ul className="skill-pills">
             {profile.skills.map((skill) => (
               <li key={skill}>{skill}</li>
             ))}
           </ul>
-        </div>
+        </aside>
       </div>
     </Section>
   );
