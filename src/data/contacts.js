@@ -6,7 +6,7 @@ export const contacts = {
     },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/kim-yewan-9046a7218/',
+      href: 'https://www.linkedin.com/in/yewan-kim',
     },
   ],
   // The first email is the one shown in the hero.
