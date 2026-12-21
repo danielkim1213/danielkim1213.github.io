@@ -6,38 +6,43 @@ Personal portfolio site (React + Vite). Live site: [https://danielkim1213.github
 
 ```bash
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # dist/ 에 결과물 (git에는 안 올라감)
+npm run preview   # dist/ 를 로컬에서 확인
 ```
 
-## 배포 (GitHub Pages)
+## 배포 (GitHub Pages + GitHub Actions)
 
-이 저장소는 **빌드 결과물을 `docs/` 폴더에 출력**합니다. GitHub 저장소 설정에서 **Pages → Build and deployment → Branch: `main` / Folder: `/docs`** 로 지정하면 됩니다.
+`main`에 푸시하면 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)이 GitHub에서 빌드하고 배포합니다. 빌드 결과물을 커밋할 필요는 없습니다.
 
-```bash
-npm run build
-```
-
-그다음 변경된 `docs/` 내용을 커밋·푸시합니다.
+- 처음 한 번: 저장소 **Settings → Pages → Build and deployment → Source: GitHub Actions**
+- 진행 상황: 저장소 **Actions** 탭 (보통 1~2분)
+- 다시 배포만 하고 싶을 때: Actions 탭 → *Deploy to GitHub Pages* → **Run workflow**
 
 ## 내용 수정하기
 
 | 목적 | 파일 |
 |------|------|
-| 소개 문구, 헤드라인, 스킬 | `src/data/profile.js` |
+| 이름, 소개 문구, 스킬 | `src/data/profile.js` |
 | GitHub, LinkedIn, 이메일, 전화 | `src/data/contacts.js` |
-| 프로젝트(유튜브 등) 추가 | `src/data/projects.js` — 배열에 객체를 하나 더 넣으면 카드가 생깁니다 |
-| 이력서 PDF | `public/resume.pdf` 로 넣고 (`profile.js`의 `resumeFileName`과 이름 맞추기) |
+| 프로젝트 (대표 / Earlier work) | `src/data/projects.js` |
+| 학력, 경력, 자격증 | `src/data/experience.js` |
+| 이력서 PDF | `public/resume_yewan.pdf` (파일 이름을 바꾸면 `profile.js`의 `resumeFile`도 같이) |
+| 프로젝트 데모 영상 | `public/videos/` 에 mp4를 넣고 `projects.js`에 `video: 'videos/파일.mp4'` (또는 `youtubeId`) |
 
-## 프로젝트 추가 예시 (`src/data/projects.js`)
+## 대표 프로젝트 예시 (`src/data/projects.js`의 `featuredProjects`)
 
 ```js
 {
   id: 'my-new-project',
   title: '프로젝트 제목',
-  description: '한두 문장 설명.',
-  youtubeId: '유튜브_ID',
-  links: [{ label: 'Demo', href: 'https://...' }],
+  period: 'Jan 2027 – present',
+  tagline: '한 줄 요약.',
+  highlights: ['무엇을 어떻게 만들었는지 한 문장씩.'],
+  stack: ['TypeScript', 'React'],
+  links: [{ label: 'GitHub', href: 'https://github.com/...' }],
+  video: 'videos/my-new-project.mp4',
 },
 ```
 
-유튜브가 없으면 나중에 `ProjectsSection`을 영상 없는 카드도 지원하도록 확장하면 됩니다.
+영상이 없으면 카드가 글만으로 나옵니다. `hidden: true`를 넣으면 사이트에 표시되지 않습니다.

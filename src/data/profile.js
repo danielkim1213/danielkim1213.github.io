@@ -5,7 +5,7 @@ export const profile = {
   intro:
     'Third-year Computer Science student who builds full-stack web apps and applied-AI features: structured LLM extraction, grounded RAG chat, and computer vision on recorded video.',
   location: 'Hamilton, ON',
-  resumeFile: 'resume.pdf',
+  resumeFile: 'resume_yewan.pdf', // file in public/
   skills: [
     {
       group: 'Languages',
