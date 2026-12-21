@@ -1,9 +1,12 @@
 import ScrollLink from './ScrollLink.jsx';
+import { profile } from '../data/profile.js';
+import { assetUrl } from '../assetUrl.js';
 
 const navItems = [
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
   { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 export default function SiteHeader() {
@@ -11,8 +14,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <ScrollLink className="site-logo" href="#top">
-          <span className="site-logo__mark">DK</span>
-          <span className="site-logo__text">Daniel Kim</span>
+          {profile.preferredName} Kim
         </ScrollLink>
         <nav className="site-nav" aria-label="Primary">
           <ul>
@@ -21,6 +23,11 @@ export default function SiteHeader() {
                 <ScrollLink href={item.href}>{item.label}</ScrollLink>
               </li>
             ))}
+            <li>
+              <a className="site-nav__resume" href={assetUrl(profile.resumeFile)} target="_blank" rel="noreferrer">
+                Resume
+              </a>
+            </li>
           </ul>
         </nav>
       </div>

@@ -2,41 +2,32 @@ import Section from './Section.jsx';
 import { contacts } from '../data/contacts.js';
 
 export default function ContactSection() {
+  const rows = [
+    ...contacts.emails.map((e) => ({ label: `Email (${e.label.toLowerCase()})`, text: e.address, href: e.href })),
+    ...contacts.profiles.map((p) => ({
+      label: p.label,
+      text: p.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+      href: p.href,
+      external: true,
+    })),
+    ...(contacts.phone ? [{ label: 'Phone', text: contacts.phone.display, href: contacts.phone.href }] : []),
+  ];
+
   return (
-    <Section id="contact" eyebrow="Reach out" title="Contact">
-      <div className="contact-grid">
-        <div className="about-card">
-          <h3 className="card-title">Profiles</h3>
-          <ul className="link-stack">
-            {contacts.profiles.map((p) => (
-              <li key={p.href}>
-                <a href={p.href} target="_blank" rel="noreferrer">
-                  {p.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="about-card">
-          <h3 className="card-title">Email</h3>
-          <ul className="link-stack">
-            {contacts.emails.map((e) => (
-              <li key={e.address}>
-                <span className="muted">{e.label}: </span>
-                <a href={e.href}>{e.address}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {contacts.phone ? (
-          <div className="about-card">
-            <h3 className="card-title">Phone</h3>
-            <p className="contact-phone">
-              <a href={contacts.phone.href}>{contacts.phone.display}</a>
-            </p>
+    <Section id="contact" title="Contact">
+      <p className="contact-lede">Email is the fastest way to reach me.</p>
+      <dl className="contact-list">
+        {rows.map((row) => (
+          <div key={row.href} className="contact-list__row">
+            <dt>{row.label}</dt>
+            <dd>
+              <a href={row.href} {...(row.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                {row.text}
+              </a>
+            </dd>
           </div>
-        ) : null}
-      </div>
+        ))}
+      </dl>
     </Section>
   );
 }
