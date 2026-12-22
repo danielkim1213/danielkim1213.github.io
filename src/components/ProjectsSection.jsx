@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import Section from './Section.jsx';
 import { featuredProjects, otherProjects } from '../data/projects.js';
 import { assetUrl } from '../assetUrl.js';
@@ -15,28 +14,10 @@ function YouTubeEmbed({ youtubeId, title }) {
   );
 }
 
-// Muted, looping demo that plays only while on screen (and never for reduced-motion users).
+// Demo video that starts only when the visitor presses play.
 function LocalVideo({ file, poster, title }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <video
-      ref={ref}
       src={assetUrl(file)}
       poster={poster ? assetUrl(poster) : undefined}
       aria-label={`${title} demo`}
