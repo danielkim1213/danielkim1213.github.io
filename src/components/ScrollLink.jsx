@@ -1,7 +1,9 @@
-import { navigateToHash } from '../scrollNav.js';
+import { useContext } from 'react';
+import { NavigationContext } from '../scrollNav.js';
 
 export default function ScrollLink({ href, onClick, children, ...rest }) {
-  if (!href || !href.startsWith('#')) {
+  const navigate = useContext(NavigationContext);
+  if (!navigate || !href || !href.startsWith('#')) {
     return (
       <a href={href} onClick={onClick} {...rest}>
         {children}
@@ -11,10 +13,10 @@ export default function ScrollLink({ href, onClick, children, ...rest }) {
 
   const handleClick = (e) => {
     onClick?.(e);
-    if (e.defaultPrevented) return;
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
     e.stopPropagation();
-    navigateToHash(href, { instant: false });
+    navigate(href);
   };
 
   return (

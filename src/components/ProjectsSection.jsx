@@ -64,7 +64,7 @@ function ProjectMedia({ project }) {
       </div>
     );
   }
-  return null;
+  return <div className="project__media project__media--empty" aria-hidden="true" />;
 }
 
 function Tags({ items }) {
@@ -73,6 +73,22 @@ function Tags({ items }) {
     <ul className="tags" aria-label="Technologies">
       {items.map((item) => (
         <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectLinks({ links }) {
+  if (!links?.length) return null;
+  return (
+    <ul className="project__links">
+      {links.map((link) => (
+        <li key={link.href}>
+          <a className="btn btn--ghost btn--sm" href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </li>
       ))}
     </ul>
   );
@@ -89,26 +105,18 @@ function FeaturedProject({ project }) {
         </header>
         <p className="project__tagline">{project.tagline}</p>
         {project.highlights?.length ? (
-          <ul className="project__highlights">
-            {project.highlights.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
+          <details className="project__details">
+            <summary>Technical details</summary>
+            <ul className="project__highlights">
+              {project.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </details>
         ) : null}
         <div className="project__foot">
           <Tags items={project.stack} />
-          {project.links?.length ? (
-            <ul className="project__links">
-              {project.links.map((link) => (
-                <li key={link.href}>
-                  <a className="btn btn--ghost btn--sm" href={link.href} target="_blank" rel="noreferrer">
-                    {link.label}
-                    <span aria-hidden="true"> ↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ProjectLinks links={project.links} />
         </div>
       </div>
     </article>
@@ -138,7 +146,10 @@ export default function ProjectsSection() {
                   <span className="mini-card__period">{project.period}</span>
                 </header>
                 <p>{project.description}</p>
-                <Tags items={project.stack} />
+                <div className="mini-card__foot">
+                  <Tags items={project.stack} />
+                  <ProjectLinks links={project.links} />
+                </div>
               </article>
             ))}
           </div>

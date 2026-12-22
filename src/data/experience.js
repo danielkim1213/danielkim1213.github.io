@@ -1,4 +1,4 @@
-export const timeline = [
+export const education = [
   {
     id: 'mcmaster',
     title: 'McMaster University',
@@ -7,6 +7,9 @@ export const timeline = [
     location: 'Hamilton, ON',
     points: ['McMaster Award of Excellence', 'Dean’s Honours List (2022/23)'],
   },
+];
+
+export const experience = [
   {
     id: 'rok-army',
     title: 'Republic of Korea Army',

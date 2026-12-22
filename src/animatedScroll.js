@@ -1,9 +1,5 @@
 let rafId = null;
 
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-}
-
 function getScrollY() {
   return window.scrollY ?? window.pageYOffset ?? document.documentElement.scrollTop ?? 0;
 }
@@ -64,16 +60,14 @@ export function scrollToYAnimated(targetY, onComplete) {
     return;
   }
 
-  const minMs = 420;
-  const maxMs = 1400;
-  const duration = Math.min(maxMs, Math.max(minMs, distance * 0.55));
+  const duration = Math.min(540, 220 + distance * 0.12);
 
   const t0 = performance.now();
 
   const step = (now) => {
     const elapsed = now - t0;
     const t = Math.min(1, elapsed / duration);
-    const eased = easeInOutCubic(t);
+    const eased = 1 - (1 - t) ** 3;
     setScrollY(startY + dy * eased);
     if (t < 1) {
       rafId = requestAnimationFrame(step);

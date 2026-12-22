@@ -2,7 +2,7 @@
 //   youtubeId: 'abc123XYZ'          (YouTube video ID)
 //   video: 'videos/outliner.mp4'    (file placed in public/videos/)
 //   poster: 'videos/outliner.jpg'   (optional still shown before a local video plays)
-// With no video the card is shown as text only.
+// Until a video is set, the card reserves a blank 16:9 frame.
 // hidden: true → the project is not rendered on the site.
 export const featuredProjects = [
   {
@@ -28,10 +28,7 @@ export const featuredProjects = [
       'Vercel',
       'Expo',
     ],
-    links: [
-      { label: 'Live site', href: 'https://outliner.study' },
-      { label: 'GitHub', href: 'https://github.com/danielkim1213/outliner' },
-    ],
+    links: [{ label: 'Live site', href: 'https://outliner.study' }],
     youtubeId: '',
     video: '',
     poster: '',
@@ -54,17 +51,6 @@ export const featuredProjects = [
     video: '',
     poster: '',
   },
-  {
-    id: 'hackathon-digital-health',
-    title: 'Hackathon — Digital Health Data',
-    period: '',
-    tagline: 'Team project exploring digital health datasets and presentation of findings.',
-    highlights: [],
-    stack: [],
-    links: [],
-    youtubeId: 'SZShsA13kK0',
-    hidden: true,
-  },
 ];
 
 export const otherProjects = [
@@ -83,5 +69,6 @@ export const otherProjects = [
     description:
       'Led a team that won first place with a responsive web app built for a given user persona.',
     stack: ['HTML / CSS', 'JavaScript'],
+    links: [{ label: 'Demo video', href: 'https://www.youtube.com/watch?v=SZShsA13kK0' }],
   },
 ];
