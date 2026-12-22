@@ -2,6 +2,7 @@
 //   youtubeId: 'abc123XYZ'          (YouTube video ID)
 //   video: 'videos/outliner.mp4'    (file placed in public/videos/)
 //   poster: 'videos/outliner.jpg'   (optional still shown before a local video plays)
+//   aspect: '12 / 5'                (optional width / height of a local video; default 16 / 9)
 // Until a video is set, the card reserves a blank 16:9 frame.
 // hidden: true → the project is not rendered on the site.
 export const featuredProjects = [
@@ -30,8 +31,9 @@ export const featuredProjects = [
     ],
     links: [{ label: 'Live site', href: 'https://outliner.study' }],
     youtubeId: '',
-    video: '',
-    poster: '',
+    video: 'videos/outliner.mp4',
+    poster: 'videos/outliner.jpg',
+    aspect: '12 / 5',
   },
   {
     id: 'ow-aim-analysis',

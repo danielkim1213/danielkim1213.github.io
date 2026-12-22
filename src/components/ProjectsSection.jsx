@@ -59,7 +59,7 @@ function ProjectMedia({ project }) {
   }
   if (project.video) {
     return (
-      <div className="project__media">
+      <div className="project__media" style={project.aspect ? { aspectRatio: project.aspect } : undefined}>
         <LocalVideo file={project.video} poster={project.poster} title={project.title} />
       </div>
     );
